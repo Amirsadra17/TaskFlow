@@ -1,0 +1,22 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TaskFlow · Sign in</title><link rel="stylesheet" href="{% static 'taskflow/styles.css' %}">
+</head>
+<body class="login-body">
+  <main class="login-card">
+    <div class="brand-mark">TF</div><p class="eyebrow">COMPANY WORKSPACE</p>
+    <h1>Welcome back</h1><p class="muted">Sign in to manage your work.</p>
+    {% if form.non_field_errors %}<div class="alert">{{ form.non_field_errors }}</div>{% endif %}
+    <form method="post">
+      {% csrf_token %}
+      <label for="id_username">Username</label>{{ form.username }}
+      <label for="id_password">Password</label>{{ form.password }}
+      {% if form.username.errors %}<small class="error">{{ form.username.errors }}</small>{% endif %}
+      <button class="primary full" type="submit">Sign in</button>
+    </form>
+    <p class="login-foot">TaskFlow · Internal task management</p>
+  </main>
+</body></html>

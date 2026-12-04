@@ -1,0 +1,77 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TaskFlow · Dashboard</title><link rel="stylesheet" href="{% static 'taskflow/styles.css' %}">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark small">TF</span><span>TaskFlow</span></div>
+    <div class="side-label">WORKSPACE</div>
+    <a class="nav-item active" href="/">▦ &nbsp; Dashboard</a>
+    <a class="nav-item" href="#my-tasks">✓ &nbsp; My tasks</a>
+    <a class="nav-item admin-only hidden" id="users-nav" href="#users">♙ &nbsp; Employees</a>
+    <div class="sidebar-bottom"><span class="muted">Company workspace</span></div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <div><p class="eyebrow">OVERVIEW</p><h1>Dashboard</h1></div>
+      <div class="top-actions"><span id="user-chip" class="user-chip">Loading…</span>
+        <form method="post" action="/logout/">{% csrf_token %}<button class="text-button">Log out ↗</button></form>
+      </div>
+    </header>
+    <section class="welcome-row">
+      <div><h2 id="greeting">Welcome back</h2><p class="muted">Here’s what’s happening with your work today.</p></div>
+      <button id="new-task-btn" class="primary hidden">＋ New task</button>
+    </section>
+    <section class="stats-grid">
+      <article class="stat-card"><span class="muted">Total tasks</span><strong id="stat-total">—</strong><small>Assigned to you</small></article>
+      <article class="stat-card"><span class="muted">Pending</span><strong id="stat-pending">—</strong><small>Waiting to start</small></article>
+      <article class="stat-card"><span class="muted">In progress</span><strong id="stat-progress">—</strong><small>Currently active</small></article>
+      <article class="stat-card"><span class="muted">Completed</span><strong id="stat-completed">—</strong><small>Finished tasks</small></article>
+    </section>
+    <section class="content-grid">
+      <div class="panel" id="my-tasks">
+        <div class="panel-heading"><div><h3>My tasks</h3><p class="muted">Tasks assigned to your account</p></div>
+          <div class="tabs"><button class="tab active" data-filter="active">Active</button><button class="tab" data-filter="completed">Completed</button></div>
+        </div>
+        <div id="task-list" class="task-list"><p class="muted">Loading tasks…</p></div>
+      </div>
+      <div class="panel side-panel">
+        <div class="panel-heading"><div><h3>Notifications</h3><p class="muted">Recent activity</p></div></div>
+        <div id="notifications" class="notifications"><p class="muted">Loading…</p></div>
+        <div class="profile-box"><div class="avatar" id="avatar">U</div><div><strong id="profile-name">User</strong><p class="muted" id="profile-role">Role</p></div></div>
+      </div>
+    </section>
+    <section class="panel users-panel hidden" id="users">
+      <div class="panel-heading"><div><h3>Employee directory</h3><p class="muted">Manage regular employee accounts</p></div><button class="secondary" id="add-user-btn">＋ Add employee</button></div>
+      <div class="table-wrap"><table><thead><tr><th>Employee</th><th>Email</th><th>Department</th><th>Status</th><th>Actions</th></tr></thead><tbody id="user-list"></tbody></table></div>
+    </section>
+  </main>
+</div>
+
+<div class="modal hidden" id="task-modal"><div class="modal-card"><button class="close" data-close="task-modal">×</button><h2>Create a task</h2>
+<form id="task-form"><label>Title<input name="title" required maxlength="200"></label>
+<label>Description<textarea name="description" rows="3"></textarea></label>
+<label>Assign to<select name="assigned_to" id="assignee" required></select></label>
+<div class="form-row"><label>Priority<select name="priority"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option><option value="urgent">Urgent</option></select></label>
+<label>Due date<input type="date" name="due_date"></label></div><button class="primary full">Create task</button></form></div></div>
+
+<div class="modal hidden" id="user-modal"><div class="modal-card"><button class="close" data-close="user-modal">×</button><h2 id="user-modal-title">Add employee</h2>
+<form id="user-form"><label>Username<input name="username" required></label><div class="form-row"><label>First name<input name="first_name" required></label><label>Last name<input name="last_name" required></label></div>
+<label>Email<input type="email" name="email" required></label><label>Temporary password<input type="password" name="password" minlength="10" required></label>
+<label>Department<input name="department"></label><label>Description<textarea name="description" rows="2"></textarea></label>
+<button class="primary full">Create employee</button></form></div></div>
+<div class="modal hidden" id="edit-user-modal"><div class="modal-card"><button class="close" data-close="edit-user-modal">×</button><h2>Edit employee</h2>
+<form id="edit-user-form"><input type="hidden" name="id"><label>First name<input name="first_name" required></label><label>Last name<input name="last_name" required></label>
+<label>Email<input type="email" name="email" required></label><label>Department<input name="department"></label><label>Description<textarea name="description" rows="2"></textarea></label>
+<button class="primary full">Save changes</button></form></div></div>
+<div class="modal hidden" id="edit-task-modal"><div class="modal-card"><button class="close" data-close="edit-task-modal">×</button><h2>Edit task</h2>
+<form id="edit-task-form"><input type="hidden" name="id"><label>Title<input name="title" required maxlength="200"></label><label>Description<textarea name="description" rows="3"></textarea></label>
+<label>Assign to<select name="assigned_to" id="edit-assignee" required></select></label><div class="form-row"><label>Priority<select name="priority"><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option><option value="urgent">Urgent</option></select></label><label>Due date<input type="date" name="due_date"></label></div>
+<button class="primary full">Save changes</button></form></div></div>
+<div id="toast" class="toast hidden"></div>
+<script src="{% static 'taskflow/app.js' %}"></script>
+</body></html>
